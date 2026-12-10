@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+    <Resource name="jdbc/murach" auth="Container"
+        driverClassName="org.postgresql.Driver"
+        url="jdbc:postgresql://ep-weathered-night-aw23q3il-pooler.c-12.us-east-1.aws.neon.tech:5432/neondb?sslmode=require"
+        username="neondb_owner"
+        password="npg_uyFglJ1IZ5TK"
+        maxActive="100" maxIdle="30" maxWait="10000"
+        logAbandoned="true" removeAbandoned="true"
+        removeAbandonedTimeout="60" type="javax.sql.DataSource" />
+</Context>
