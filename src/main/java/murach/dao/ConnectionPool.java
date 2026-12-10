@@ -13,8 +13,13 @@ public class ConnectionPool {
         try {
             InitialContext ic = new InitialContext();
             dataSource = (DataSource) ic.lookup("java:/comp/env/jdbc/murach");
+            if (dataSource == null) {
+                throw new IllegalStateException(
+                        "The JNDI DataSource jdbc/murach is not configured.");
+            }
         } catch (NamingException e) {
-            System.out.println(e);
+            throw new IllegalStateException(
+                    "Unable to find the JNDI DataSource jdbc/murach.", e);
         }   
     }
 
@@ -29,12 +34,15 @@ public class ConnectionPool {
         try {
             return dataSource.getConnection();
         } catch (SQLException e) {
-            System.out.println(e);
-            return null;
+            throw new IllegalStateException(
+                    "Unable to get a connection from the JNDI DataSource jdbc/murach.", e);
         }
     }
 
     public void freeConnection(Connection c) {
+        if (c == null) {
+            return;
+        }
         try {
             c.close();
         } catch (SQLException e) {
